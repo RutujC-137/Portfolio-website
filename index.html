@@ -1,819 +1,336 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rutuj Gangawane — Data Analyst • Cloud DevOps • Machine Learning</title>
-<meta name="description" content="Rutuj Gangawane ” Data Analyst, Cloud DevOps, ML Engineer. AWS • Python • Spark • PyTorch • PG-DBDA C-DAC">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutuj Gangawane — Data Analyst, Cloud DevOps, Machine Learning</title>
+<meta name="description" content="Rutuj Gangawane: Data Analyst, Cloud DevOps and ML engineer. AWS, Python, Spark, PyTorch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rye&family=Bebas+Neue&family=Oswald:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>
-tailwind.config={
-  theme:{
-    extend:{
-      fontFamily:{ sans:['Plus Jakarta Sans','sans-serif'], display:['Rye','Bebas Neue','serif'], mono:['JetBrains Mono','monospace']},
-      colors:{ brand:{900:'#1C1917',800:'#292524',700:'#57534E',600:'#D97757',500:'#E8A082',400:'#F5D0B8'}, accent:'#D97757', violet:'#A16207', cream:'#FDFCF8', stone:{50:'#FDFCF8',100:'#F5F5F4',200:'#E7E5E4',800:'#292524',900:'#1C1917'} }
-    }
-  }
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{ font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color:#0A0A0A; }
-h1,h2,h3{ font-family: 'Bebas Neue', 'Oswald', sans-serif; letter-spacing:0.02em; }
-.font-display{ font-family: 'Bebas Neue', 'Oswald', sans-serif !important; letter-spacing:0.04em; }
-#anim-rutuj, #anim-gangawane{ font-family: 'Rye', 'Bebas Neue', serif !important; letter-spacing:0.04em; }
-*{scrollbar-width:thin;scrollbar-color:#000000 #0A0A0A}
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-track{background:#0A0A0A}
-::-webkit-scrollbar-thumb{background:#000000;border-radius:999px}
-.glass-dark{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(253,252,248,0.85);border:1px solid #E7E5E4}
-.text-gradient{background:linear-gradient(100deg,#60A5FA 0%,#34D399 55%,#F472B6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.text-gradient-2{background:linear-gradient(90deg,#3B82F6,#00E5CC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.glow{box-shadow:0 0 40px rgba(59,130,246,0.35),0 0 80px rgba(0,229,204,0.15)}
-.card-glow:hover{box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(59,130,246,0.3), 0 0 40px rgba(59,130,246,0.15)}
-.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.aurora::before{content:"";position:absolute;top:-30%;left:-20%;width:80%;height:80%;background:radial-gradient(ellipse at center, rgba(59,130,246,0.25) 0%, transparent 70%);filter:blur(40px)}
-.aurora::after{content:"";position:absolute;bottom:-20%;right:-15%;width:70%;height:70%;background:radial-gradient(ellipse at center, rgba(124,58,237,0.22) 0%, transparent 70%);filter:blur(40px)}
-.grid-bg{background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 32px 32px}
-.reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.16,1,.3,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
-.shine{position:relative;overflow:hidden}
-.shine::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);transition: left .7s}
-.shine:hover::after{left:130%}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pulse-glow{0%,100%{opacity:0.6}50%{opacity:1}}
-@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes textReveal{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(96,165,250,0.3))}50%{filter:drop-shadow(0 0 22px rgba(52,211,153,0.55))}}
-@keyframes letterFloat{0%{opacity:0;transform:translateY(16px) rotateX(20deg)}100%{opacity:1;transform:translateY(0) rotateX(0)}}
-.animated-gradient{color:#fff;-webkit-text-fill-color:#fff;background:none;animation:none}
-.reveal-name{animation:textReveal .9s cubic-bezier(.16,1,.3,1) both}
-.reveal-name-delay{animation:textReveal .9s cubic-bezier(.16,1,.3,1) .2s both}
-.letter{ display:inline-block; opacity:0; animation: letterFloat .6s cubic-bezier(.16,1,.3,1) forwards; }
-#anim-gangawane .letter{ color:#fff; -webkit-text-fill-color:#fff; background:none; animation: letterFloat .6s cubic-bezier(.16,1,.3,1) forwards; }
-/* CYBERPUNK NEON */
-@keyframes neonFlicker{ 0%,18%,22%,25%,53%,57%,100%{ opacity:1; } 20%,24%,55%{ opacity:0.92; } }
-@keyframes neonPulseCyan{ 0%,100%{ text-shadow:0 0 4px #000000, 0 0 8px rgba(0,229,255,0.5), 0 0 42px #000000; } 50%{ text-shadow:0 0 6px #000000, 0 0 12px rgba(0,229,255,0.4); } }
-@keyframes neonPulseMagenta{ 0%,100%{ text-shadow:0 0 4px #ffffff, 0 0 8px rgba(255,255,0,0.5), 0 0 42px #ffffff; } 50%{ text-shadow:0 0 6px #ffffff, 0 0 12px rgba(255,255,0,0.4); } }
-#anim-rutuj{ color:#8B0000 !important; -webkit-text-fill-color:#8B0000 !important; -webkit-text-stroke:3px #C9A86A !important; paint-order:stroke fill; animation: neonFlicker 3s infinite; }
-#anim-rutuj .letter{ color:#8B0000 !important; -webkit-text-fill-color:#8B0000 !important; -webkit-text-stroke:3px #C9A86A !important; paint-order:stroke fill; text-shadow:0 0 4px #000000, 0 0 8px rgba(0,229,255,0.5); animation: letterFloat .6s cubic-bezier(.16,1,.3,1) forwards, neonPulseCyan 2.5s ease-in-out infinite; }
-#anim-gangawane{ color:#A52A2A !important; -webkit-text-fill-color:#A52A2A !important; -webkit-text-stroke:3px #D4A574 !important; paint-order:stroke fill; }
-#anim-gangawane .letter{ color:#A52A2A !important; -webkit-text-fill-color:#A52A2A !important; -webkit-text-stroke:3px #D4A574 !important; paint-order:stroke fill; text-shadow:0 0 4px #ffffff, 0 0 8px rgba(255,255,0,0.5); animation: letterFloat .6s cubic-bezier(.16,1,.3,1) forwards, neonPulseMagenta 2.5s ease-in-out infinite; }
-/* LIGHT MODE - visually compatible, polished light theme */
-html.light body{ background:#FCFCFD !important; color:#27272a !important; }
-html.light ::-webkit-scrollbar-track{ background:#FCFCFD !important; }
-html.light ::-webkit-scrollbar-thumb{ background:#d4d4d8 !important; }
-html.light nav{ background:rgba(255,255,255,0.92) !important; border-color:#d6d3d1 !important; backdrop-filter:blur(12px); box-shadow:0 1px 3px rgba(0,0,0,0.05) !important; }
-html.light nav a{ color:#52525b !important; }
-html.light nav a:hover{ color:#18181b !important; }
-html.light nav .bg-white\/10{ background:#f4f4f5 !important; border-color:#d6d3d1 !important; color:#18181b !important; }
-html.light nav .bg-white{ background:#18181b !important; color:#fff !important; }
-html.light .bg-black{ background:#FCFCFD !important; }
-html.light .grid-bg{ background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px) !important; opacity:0.5 !important; }
-html.light .aurora::before{ background:radial-gradient(ellipse at center, rgba(0,0,0,0.03) 0%, transparent 70%) !important; }
-html.light .aurora::after{ background:radial-gradient(ellipse at center, rgba(0,0,0,0.02) 0%, transparent 70%) !important; }
-html.light [class*="bg-zinc-900"]{ background:#ffffff !important; border-color:#d6d3d1 !important; color:#18181b !important; }
-html.light .text-white{ color:#18181b !important; }
-html.light .text-white\/60{ color:#52525b !important; }
-html.light .text-white\/50{ color:#71717a !important; }
-html.light .text-white\/40{ color:#71717a !important; }
-html.light .text-white\/30{ color:#a1a1aa !important; }
-html.light .text-white\/25{ color:#a1a1aa !important; }
-html.light .text-accent{ color:#52525b !important; }
-html.light .border-white\/10{ border-color:#d6d3d1 !important; }
-html.light .border-white\/5{ border-color:#d6d3d1 !important; }
-html.light .bg-white\/5{ background:#ffffff !important; border-color:#d6d3d1 !important; color:#18181b !important; }
-html.light .bg-white\/10{ background:#f4f4f5 !important; border-color:#d6d3d1 !important; color:#18181b !important; }
-html.light .bg-white{ background:#ffffff !important; }
-html.light .decoration-white\/20{ text-decoration-color:#d4d4d8 !important; }
-html.light .card, html.light .card-glow{ box-shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 12px rgba(0,0,0,0.04) !important; border-color:#d6d3d1 !important; }
-/* keep headers colorful */
-html.light .bg-gradient-to-br{ background:#f9fafb !important; }
-/* keep deck headers colorful in light mode */
-html.light #projectDeck .bg-gradient-to-br span, html.light #projectDeck .bg-gradient-to-br h3{ color:#18181b !important; }
-html.light #anim-rutuj{ color:#6B8A3A !important; -webkit-text-fill-color:#6B8A3A !important; text-shadow:0 0 4px rgba(0,184,204,0.4), 0 0 8px rgba(0,184,204,0.2) !important; }
-html.light #anim-rutuj .letter{ color:#6B8A3A !important; -webkit-text-fill-color:#6B8A3A !important; text-shadow:0 0 4px rgba(0,184,204,0.4) !important; }
-html.light .animated-gradient, html.light #anim-gangawane, html.light #anim-gangawane .letter{ color:#9A8A4A !important; -webkit-text-fill-color:#9A8A4A !important; background:none !important; text-shadow:0 0 4px rgba(204,153,0,0.4), 0 0 4px rgba(255,255,255,0.3) !important; filter:none !important; }
-html.light footer.bg-gradient-to-br{ background:#ffffff !important; }
-html.light #projectDeck .deck-card{ border-color:#d6d3d1 !important; }
+:root{--bg:#000000;--ink:#f2f2f2;--mute:#a3a3a3;--cyan:#e8e8e8;--violet:#8a8a8a;--sun:#ffc86b;--glass:rgba(12,12,12,.72);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(var(--bg),transparent)}
+nav .logo{font:800 22px Syne,sans-serif;text-decoration:none;color:var(--sun)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+main{position:relative;z-index:1}
+section{min-height:100vh;display:flex;align-items:center;padding:110px 5vw 60px}
+section.right{justify-content:flex-end}
+.panel{width:min(640px,100%);background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:34px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wide{width:min(1100px,100%)}
+h1{font:800 clamp(44px,8vw,96px)/.98 Syne,sans-serif;letter-spacing:-.02em}
+h2{font:800 clamp(28px,4vw,44px)/1.1 Syne,sans-serif;margin-bottom:18px}
+h3{font:600 20px Syne,sans-serif;margin-bottom:4px}
+p{color:var(--mute);margin-bottom:12px}
+.role{color:var(--cyan);font-weight:500;margin-bottom:14px}
+#hero{padding-top:0}
+#hero p.lead{font-size:20px;max-width:34ch;color:var(--ink);margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;transition:transform .2s,background .2s}
+.btn.main{background:var(--sun);color:#1a1300;border-color:var(--sun)}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}.btn.main:hover{background:#ffd88e}
+.job{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}.job:last-child{border:0;margin:0;padding:0}
+.when{font-size:14px;color:var(--sun);font-weight:700}
+.job ul{margin:10px 0 10px 18px;color:var(--mute)}.job li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:13px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;perspective:1000px}
+.card{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;transition:transform .15s ease-out,border-color .2s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--cyan)}
+.card .meta{font-size:13px;color:var(--sun);font-weight:700}
+.card h3{transform:translateZ(30px);margin:6px 0}
+.card p{flex:1}
+.card .go{margin-top:12px;font-weight:700;color:var(--cyan)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.sk div{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sk h3{font-size:17px;color:var(--cyan);margin-bottom:8px}.sk p{margin:0;font-size:15px}
+.edu{list-style:none;border-left:2px solid var(--line);padding-left:22px}
+.edu li{position:relative;margin-bottom:20px}
+.edu li::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--sun)}
+.edu b{display:block;color:var(--ink)}.edu span{color:var(--mute);font-size:15px}
+footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--mute);font-size:14px}
 
-  .scrollbar-hide{ -ms-overflow-style:none; scrollbar-width:none; } .scrollbar-hide::-webkit-scrollbar{ display:none; }
-  @keyframes blink{ 0%,50%{ opacity:1 } 51%,100%{ opacity:0 } }
-html.light #typedCursor{ background:#18181b !important; }
-html, body{ overflow-x:hidden; max-width:100vw; }
-#projectDeck{ overflow:hidden; }
-#projects{ overflow:hidden; }
-
-html.light .bg-\[\#1C1917\]{ background:#FDFCF8 !important; }
-html.light .bg-\[\#1C1917\]/85{ background:rgba(253,252,248,0.92) !important; }
-html.light .border-stone-800{ border-color:#d6d3d1 !important; }
-html.light .text-\[\#FDFCF8\]{ color:#1C1917 !important; }
-
-html.light .bg-zinc-800{ background:#ffffff !important; color:#18181b !important; border-color:#d6d3d1 !important; }
-html.light .bg-zinc-700{ background:#ffffff !important; color:#18181b !important; border-color:#d6d3d1 !important; }
-html.light .bg-zinc-500{ background:#ffffff !important; color:#18181b !important; border-color:#d6d3d1 !important; }
-html.light .bg-emerald-500{ background:#ffffff !important; color:#18181b !important; border-color:#d6d3d1 !important; }
-
-/* Borders visible in both dark and light */
-.card, [class*="rounded-2xl"], [class*="rounded-[24px]"], [class*="rounded-[28px]"]{ border-width:1.5px !important; }
-html.light .card, html.light [class*="rounded-2xl"], html.light [class*="rounded-[24px]"]{ border-color:#d6d3d1 !important; box-shadow:0 1px 3px rgba(0,0,0,0.05) !important; }
-html:not(.light) .card, html:not(.light) [class*="rounded-2xl"], html:not(.light) [class*="rounded-[24px]"]{ border-color:rgba(255,255,255,0.2) !important; }
-
-/* GTA 4 VIBE - gritty concrete, desaturated, film grain */
-body::before{ content:""; position:fixed; inset:0; pointer-events:none; opacity:0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); z-index:9999; }
-#projectDeck .deck-card{ filter: saturate(0.85) contrast(1.05); }
-h1, h2{ text-transform:uppercase; }
+.ch{display:inline-block;opacity:0;transform:translateY(70%) rotateX(-80deg);transform-origin:bottom;animation:rise .85s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*60ms + .2s)}
+@keyframes rise{to{opacity:1;transform:none}}
+#type::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--sun);margin-left:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.ch{animation:none;opacity:1;transform:none}#type::after{animation:none}}
+#nogl{display:none}
+@media(max-width:760px){nav ul{display:none}.panel{padding:24px}section.right{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 </style>
 </head>
-<body class="bg-[#0A0A0A] text-[#E8E8E8] overflow-x-hidden antialiased selection:bg-[#D97757] selection:text-white">
-
-<!-- NAV -->
-<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-[#0A0A0A]/90 backdrop-blur border-b border-[#2A2A2A]">
-  <div class="max-w-[1180px] mx-auto px-6 lg:px-8 h-[64px] flex items-center justify-between">
-    <a href="#" class="flex items-center gap-3 group">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D97757] to-[#F59E0B] flex items-center justify-center text-black font-extrabold text-[13px] tracking-tight group-hover:scale-105 transition">RG</div>
-    </a>
-    <div class="hidden md:flex items-center gap-6 text-[13px] font-medium text-white/70">
-      <a href="#about" class="hover:text-white transition">About</a>
-      <a href="#experience" class="hover:text-white transition">Experience</a>
-      <a href="#skills" class="hover:text-white transition">Skills</a>
-      <a href="#projects" class="hover:text-white transition">Projects</a>
-      <a href="#education" class="hover:text-white transition">Education</a>
-      <button id="themeToggle" aria-label="Toggle theme" class="w-9 h-9 rounded-full bg-white/10 border border-white/20 grid place-items-center hover:bg-white/15 transition text-white"><i data-lucide="sun" class="w-4 h-4 sun-icon"></i><i data-lucide="moon" class="w-4 h-4 moon-icon hidden"></i></button>
-      <a href="Rutuj_Gangawane_Resume.pdf" download class="ml-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-[13px] hover:bg-white/15 transition flex items-center gap-2"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download CV</a>
-      <a href="#contact" class="px-5 py-2.5 rounded-full bg-white text-black font-bold text-[13px] hover:bg-zinc-100 transition flex items-center gap-2">Let's Talk <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-    </div>
-    <button id="themeToggleMobile" aria-label="Toggle theme" class="md:hidden w-9 h-9 rounded-xl bg-white/5 border border-white/20 grid place-items-center text-white"><i data-lucide="sun" class="w-4 h-4 sun-m"></i><i data-lucide="moon" class="w-4 h-4 moon-m hidden"></i></button>
-    <button id="menuBtn" class="md:hidden w-9 h-9 rounded-xl bg-white/5 border border-white/20 grid place-items-center"><i data-lucide="menu" class="w-5 h-5 text-white"></i></button>
-  </div>
-  <div id="mobileMenu" class="hidden md:hidden bg-black border-t border-white/20 px-6 py-4 flex-col gap-3">
-    <a href="#about" class="py-2 text-sm font-medium text-white/80">About</a>
-    <a href="#experience" class="py-2 text-sm font-medium text-white/80">Experience</a>
-    <a href="#skills" class="py-2 text-sm font-medium text-white/80">Skills</a>
-    <a href="#projects" class="py-2 text-sm font-medium text-white/80">Projects</a>
-    <a href="#contact" class="mt-2 inline-flex justify-center px-5 py-2.5 rounded-full bg-white text-black font-bold">Let's Talk</a>
-  </div>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<nav>
+  <a class="logo" href="#hero">RG</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
-
-<!-- HERO -->
-<section class="pt-[64px] relative overflow-hidden bg-[#0A0A0A]">
-  <div class="absolute inset-0 grid-bg opacity-60"></div>
-  <div class="aurora"></div>
-  <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-r from-brand-600/20 via-violet-600/15 to-[#F59E0B]/15 rounded-full blur-[90px] pointer-events-none"></div>
-
-  <div class="relative max-w-[1180px] mx-auto px-6 lg:px-8 py-10 lg:py-14 flex flex-col items-center text-center">
-    <div class="flex flex-col items-center text-center max-w-[860px] mx-auto">
-      <!-- centered hero -->
-      <div class="reveal in flex flex-col items-center text-center w-full">
-
-        <h1 class="mt-5 font-display font-bold leading-[0.9] tracking-[-0.04em] text-center">
-          <span class="block text-[13px] font-bold tracking-[0.2em] text-white/50 mb-4">DATA ANALYST • CLOUD DEVOPS • MACHINE LEARNING</span>
-          <span class="flex flex-wrap justify-center items-baseline gap-x-4 text-[42px] lg:text-[62px] font-bold leading-none pt-1">
-            <span id="anim-rutuj" class="text-white">Rutuj</span>
-            <span id="anim-gangawane" class="animated-gradient">Gangawane</span>
-          </span>
-        </h1>
-        <p id="heroSubtitle" class="mt-4 text-[15.5px] lg:text-[17px] leading-7 text-white/60 max-w-[640px] mx-auto text-center min-h-[56px]">
-          <span id="typedText"></span><span id="typedCursor" class="inline-block w-[2px] h-[1.1em] bg-white/70 ml-1 align-middle animate-pulse" style="animation: blink 1s step-end infinite;"></span>
-        </p>
-
-
-
-
-      </div>
-
-          </div>
-
-    
+<main>
+<section id="hero">
+  <div>
+    <h1>Rutuj<br>Gangawane</h1>
+    <p class="lead">Turning data into decisions and infrastructure into velocity.</p>
+    <p class="role"><span id="type">Data Analyst, Cloud DevOps, Machine Learning</span></p>
+    <div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="Rutuj_Gangawane_Resume.pdf">Download CV</a></div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="max-w-[1180px] mx-auto px-6 lg:px-8 py-10">
-  <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-6">
-    <div class="reveal bg-white rounded-[24px] border border-zinc-300 p-7 lg:p-8 card-glow">
-      <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#D97757] uppercase"><span class="w-6 h-[1px] bg-[#D97757]"></span> Professional Summary</div>
-      <h2 class="mt-3 text-[22px] font-display font-bold tracking-tight text-zinc-900 leading-tight">Turning data into decisions<br><span class="text-zinc-500">and infrastructure into velocity.</span></h2>
-      <p class="mt-4 text-[14.5px] leading-7 text-zinc-600">
-        Data Analyst and Cloud enthusiast with a <b class="text-zinc-900">PG-DBDA (Big Data Analytics)</b> from <b class="text-zinc-900">C-DAC</b> and B.E. in Computer Engineering. Experienced across the full data lifecycle — from collection and processing to visualization and predictive modeling. Skilled in <b class="text-zinc-900">AWS cloud services (EC2, Elastic Beanstalk, SNS)</b>, CI/CD pipeline implementation, and machine learning model development. Adept at translating complex datasets into actionable business insights using Python, Tableau, and Spark.
-      </p>
-      <div class="mt-6 grid grid-cols-2 gap-3 text-center">
-        <div class="rounded-2xl bg-zinc-50 border border-zinc-300 py-4"><div class="text-sm font-extrabold text-zinc-900">Pune</div><div class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wide">Based</div></div>
-        <div class="rounded-2xl bg-zinc-50 border border-zinc-300 py-4"><div class="text-sm font-extrabold text-zinc-900">EN • HI • MR</div><div class="text-[11px] font-semibold text-zinc-500">Languages</div></div>
-      </div>
-    </div>
-    <div class="reveal bg-gradient-to-br from-zinc-900 to-black rounded-[24px] p-7 lg:p-8 text-white relative overflow-hidden border border-white/20" style="transition-delay:100ms">
-      <div class="absolute -top-16 -right-16 w-64 h-64 bg-[#D97757]/15 rounded-full blur-3xl"></div>
-      <div class="relative">
-        <p class="text-[11px] font-bold tracking-[0.16em] text-white/40 uppercase">What I Do Best</p>
-        <ul class="mt-5 space-y-5">
-          <li class="flex gap-3"><span class="w-9 h-9 rounded-xl bg-white text-black grid place-items-center shrink-0"><i data-lucide="cloud" class="w-4 h-4"></i></span><div><div class="text-sm font-bold text-white">Cloud DevOps</div><div class="text-[13px] text-white/50 leading-5">EC2, CodePipeline/Build/Deploy, Nginx, PM2, multi-env</div></div></li>
-          <li class="flex gap-3"><span class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 grid place-items-center shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4 text-white"></i></span><div><div class="text-sm font-bold">Data ML</div><div class="text-[13px] text-white/50 leading-5">Pandas, Scikit-learn, XGBoost, SVM, PySpark — pipelines</div></div></li>
-          <li class="flex gap-3"><span class="w-9 h-9 rounded-xl bg-accent/20 border border-accent/20 grid place-items-center shrink-0"><i data-lucide="brain-circuit" class="w-4 h-4 text-accent"></i></span><div><div class="text-sm font-bold">Deep Learning</div><div class="text-[13px] text-white/50 leading-5">PyTorch CNNs, CK+48, end-to-end training</div></div></li>
-        </ul>
-
-      </div>
-    </div>
+<section id="about" class="right">
+  <div class="panel">
+    <h2>About</h2>
+    <p>Data Analyst and cloud enthusiast with a <b>PG-DBDA (Big Data Analytics)</b> from C-DAC and a B.E. in Computer Engineering. I work across the full data lifecycle: collecting and processing data, visualizing it, and building predictive models.</p>
+    <p>On the cloud side I use AWS (EC2, Elastic Beanstalk, SNS) and build CI/CD pipelines. I turn complex datasets into clear insights with Python, Tableau and Spark.</p>
+    <div class="tags"><span>Based in Pune</span><span>English</span><span>Hindi</span><span>Marathi</span></div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="max-w-[1180px] mx-auto px-6 lg:px-8 py-4">
-  <div class="flex items-end justify-between gap-4 mb-6 reveal">
-    <div>
-      <p class="text-[11px] font-bold tracking-[0.16em] text-accent uppercase">Professional Experience</p>
-      <h2 class="text-[26px] font-display font-bold tracking-tight text-white">Built for production, not just demos.</h2>
-    </div>
-    <span class="hidden sm:inline text-xs font-mono text-white/30">Jan 2024 — Apr 2026</span>
-  </div>
-
-  <div class="grid lg:grid-cols-2 gap-6">
-    <div class="reveal bg-white rounded-[24px] border border-zinc-300 p-6 lg:p-7 relative overflow-hidden card-glow">
-      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-[#D97757] via-[#A16207] to-[#F59E0B] opacity-60"></div>
-      <div class="flex items-start justify-between gap-4">
-        <div class="flex gap-3">
-          <div class="w-11 h-11 rounded-xl bg-zinc-900 text-white grid place-items-center font-extrabold text-xs">IFAS</div>
-          <div>
-            <h3 class="font-bold text-[15px] text-zinc-900 leading-tight">Data Analytics Intern</h3>
-            <p class="text-[13px] font-medium text-zinc-500">IFAS Pvt. Ltd. • Pune</p>
-          </div>
-        </div>
-        <span class="shrink-0 px-3 py-1 rounded-full bg-zinc-900 text-white text-[11px] font-bold">Jan 2026 – Apr 2026</span>
-      </div>
-      <ul class="mt-5 space-y-3 text-[13.5px] leading-6 text-zinc-600">
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#D97757] shrink-0"></span><span>Architected end-to-end <b class="text-zinc-900">CI/CD (GitHub → CodePipeline → CodeBuild → CodeDeploy → EC2 → PM2)</b> for 3-tier app (React frontend, React admin, Node.js backend) — eliminating manual deployments.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#D97757] shrink-0"></span><span>Provisioned Ubuntu EC2 with Node.js LTS v18, PM2, Nginx, and CodeDeploy agent across structured app directories <code class="px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">/var/www/{frontend,admin,backend}</code></span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#D97757] shrink-0"></span><span>Configured Nginx reverse proxy routing to serve clean URLs without exposing raw ports (<code class="px-1 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">/→3000</code> <code class="px-1 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">/admin→3001</code> <code class="px-1 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">/api→4000</code>)</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span><span>Implemented multi-environment architecture (<b class="text-zinc-900">Dev / QA / PreProd / Prod</b>) with isolated pipelines and Git branching <code class="px-1 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">develop→qa→preprod→main</code></span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span>Managed process reliability with PM2 ecosystem files — auto-startup on reboot and zero-downtime restarts.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span>Enforced production security: HTTPS via Let's Encrypt, UFW firewall, disabled root login, and closed unused ports.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span><span>Authored per-app <code class="px-1 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">buildspec.yml</code> and <code class="px-1 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs">appspec.yml</code> configs, reducing CodeBuild install time with npm optimization flags.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0"></span><span>Diagnosed and resolved deployment issues including Node version incompatibility and dependency corruption on EC2.</span></li>
+<section id="experience">
+  <div class="panel" style="width:min(760px,100%)">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">Jan 2026 – Apr 2026</div>
+      <h3>Data Analytics Intern, IFAS Pvt. Ltd.</h3>
+      <ul>
+        <li>Built a CI/CD pipeline (GitHub, CodePipeline, CodeBuild, CodeDeploy, EC2, PM2) for a 3-tier app, removing manual deployments.</li>
+        <li>Set up Ubuntu EC2 with Nginx reverse proxy so the app serves clean URLs without exposing ports.</li>
+        <li>Created Dev, QA, PreProd and Prod environments, each with its own pipeline and Git branch.</li>
+        <li>Secured production with HTTPS (Let’s Encrypt), a UFW firewall and disabled root login.</li>
       </ul>
-      <div class="mt-5 flex flex-wrap gap-2">
-        <span class="px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-xs">AWS</span>
-        <span class="px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-xs">CodePipeline</span>
-        <span class="px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-xs">Nginx</span>
-        <span class="px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-xs">PM2</span>
-      </div>
+      <div class="tags"><span>AWS CodePipeline</span><span>Nginx</span><span>PM2</span></div>
     </div>
-
-    <div class="reveal bg-zinc-900/50 backdrop-blur rounded-[24px] border border-white/20 p-6 lg:p-7 card-glow" style="transition-delay:100ms">
-      <div class="flex items-start justify-between gap-4">
-        <div class="flex gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-pink-500 text-white grid place-items-center font-extrabold text-xs">CT</div>
-          <div>
-            <h3 class="font-bold text-[15px] text-white leading-tight">Software Developer Intern — Front End</h3>
-            <p class="text-[13px] font-medium text-white/40">Candent Technologies Pvt. Ltd. • Pune</p>
-          </div>
-        </div>
-        <span class="shrink-0 px-3 py-1 rounded-full bg-white/5 border border-white/20 text-white/70 text-[11px] font-bold">Jan – Apr 2024</span>
-      </div>
-      <ul class="mt-5 space-y-3 text-[13.5px] leading-6 text-white/60">
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span><span>Developed responsive, user-facing apps with <b class="text-white">React.js and Next.js</b>, improving page load performance through optimized component rendering.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span><span>Integrated <b class="text-white">MongoDB</b> — designing schemas and building RESTful API endpoints for dynamic content delivery.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span><span>Contributed to team sprint cycles, performing code reviews and resolving UI/UX bugs to maintain quality standards.</span></li>
-        <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span><span>Built reusable component libraries that accelerated feature development across multiple internal projects.</span></li>
+    <div class="job">
+      <div class="when">Jan 2024 – Apr 2024</div>
+      <h3>Software Developer Intern (Front End), Candent Technologies</h3>
+      <ul>
+        <li>Built responsive apps with React.js and Next.js and sped up page loads.</li>
+        <li>Designed MongoDB schemas and REST API endpoints.</li>
+        <li>Made reusable component libraries used across internal projects.</li>
       </ul>
-      <div class="mt-5 flex flex-wrap gap-2">
-        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/20 text-white text-xs">React.js</span>
-        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/20 text-white text-xs">Next.js</span>
-        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/20 text-white text-xs">MongoDB</span>
-      </div>
+      <div class="tags"><span>React.js</span><span>Next.js</span><span>MongoDB</span></div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="projects" class="max-w-[1180px] mx-auto px-6 lg:px-8 py-4">
-  <div class="flex items-end justify-between reveal">
-    <div>
-      <p class="text-[11px] font-bold tracking-[0.16em] text-accent uppercase">Academic Projects</p>
-      <h2 class="text-[26px] font-display font-bold tracking-tight text-white">Selected work.</h2>
-    </div>
-    <a href="https://github.com/RutujC-137" target="_blank" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-white/60 hover:text-white">View all on GitHub <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
-  </div>
-
-  <div class="relative">
-    <div class="hidden lg:flex absolute -left-12 top-1/2 -translate-y-1/2 z-20">
-      <button id="prevBtn" aria-label="Previous" class="w-10 h-10 rounded-full bg-white border border-zinc-300 shadow grid place-items-center hover:bg-zinc-50 transition"><i data-lucide="chevron-left" class="w-5 h-5 text-zinc-700"></i></button>
-    </div>
-    <div class="hidden lg:flex absolute -right-12 top-1/2 -translate-y-1/2 z-20">
-      <button id="nextBtn" aria-label="Next" class="w-10 h-10 rounded-full bg-zinc-900 text-white shadow grid place-items-center hover:bg-black transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-    </div>
-    <div class="flex lg:hidden justify-center gap-2 mb-3 text-[11px] font-bold tracking-widest text-zinc-400 uppercase"><span>← Swipe card →</span></div>
-    <div id="projectDeck" class="relative w-full max-w-[420px] mx-auto h-[460px] select-none touch-none overflow-hidden">
-
-    <article class="reveal group deck-card cursor-grab active:cursor-grabbing absolute inset-0 bg-white rounded-[24px] absolute inset-0 border border-zinc-300 overflow-hidden flex flex-col card-glow">
-      <div class="h-40 bg-gradient-to-br from-[#0B1220] via-[#1E3A7A] to-[#00E5CC] p-5 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition duration-700"></div>
-        <span class="relative inline-flex w-fit px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-white text-[11px] font-bold border border-white/20">1 Month • Featured</span>
-        <h3 class="relative text-white font-display font-bold text-[17px] leading-tight">Lung Cancer Prediction</h3>
-      </div>
-      <div class="p-6 flex-1 flex flex-col">
-        <p class="text-[12px] font-bold tracking-wide text-[#D97757] uppercase">Predictive Modeling Analysis</p>
-        <p class="mt-2 text-[13.5px] leading-6 text-zinc-600">Spark pipeline + MySQL + ML classifiers. Real-time Streamlit + Tableau dashboards.</p>
-        <div class="mt-4 flex flex-wrap gap-1.5">
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">PySpark</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">XGBoost</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">Streamlit</span>
-        </div>
-        <a href="https://github.com/RutujC-137/Lung_Cancer_Prediction" target="_blank" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-[#D97757] transition">View repository <i data-lucide="external-link" class="w-4 h-4"></i></a>
-      </div>
-    </article>
-
-        <article class="reveal group deck-card cursor-grab active:cursor-grabbing absolute inset-0 bg-white rounded-[24px] border border-zinc-300 overflow-hidden flex flex-col card-glow hover:border-white/20 transition" style="transition-delay:40ms">
-      <div class="h-40 bg-gradient-to-br from-emerald-600 via-teal-500 to-cyan-500 p-5 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        <span class="relative inline-flex w-fit px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-white text-[11px] font-bold border border-white/20">2 Months • Agentic AI</span>
-        <h3 class="relative text-white font-display font-bold text-[16px] leading-tight">AI Trip Planner</h3>
-      </div>
-      <div class="p-6 flex-1 flex flex-col">
-        <p class="text-[12px] font-bold tracking-wide text-emerald-600 uppercase">LangGraph • FastAPI • Streamlit</p>
-        <p class="mt-2 text-[13.5px] leading-6 text-zinc-600">ReAct agent calling weather, place search, expense & currency tools to auto-generate complete trip plans with Groq/OpenAI LLMs.</p>
-        <div class="mt-4 flex flex-wrap gap-1.5">
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">LangGraph</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">FastAPI</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">Groq</span>
-        </div>
-        <a href="https://github.com/RutujC-137/AI_Trip_Planner" target="_blank" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-emerald-600 transition">View repository <i data-lucide="external-link" class="w-4 h-4"></i></a>
-      </div>
-    </article>
-
-    <article class="reveal group deck-card cursor-grab active:cursor-grabbing absolute inset-0 bg-white rounded-[24px] border border-zinc-300 overflow-hidden flex flex-col card-glow" style="transition-delay:80ms">
-      <div class="h-40 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 p-5 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        <span class="relative inline-flex w-fit px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-white text-[11px] font-bold border border-white/20">3D • Interactive</span>
-        <h3 class="relative text-white font-display font-bold text-[16px] leading-tight">WeatherSphere AI</h3>
-      </div>
-      <div class="p-6 flex-1 flex flex-col">
-        <p class="text-[12px] font-bold tracking-wide text-blue-600 uppercase">React • Three.js • Open-Meteo</p>
-        <p class="mt-2 text-[13.5px] leading-6 text-zinc-600">Interactive 3D Earth globe with live weather, AI assistant, animated icons and real-time ISS tracking.</p>
-        <div class="mt-4 flex flex-wrap gap-1.5">
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">Three.js</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">TypeScript</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">Ollama</span>
-        </div>
-        <a href="https://github.com/RutujC-137/terracast-ai-bot" target="_blank" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-blue-600 transition">View repository <i data-lucide="external-link" class="w-4 h-4"></i></a>
-      </div>
-    </article>
-
-<article class="reveal group deck-card cursor-grab active:cursor-grabbing absolute inset-0 bg-white rounded-[24px] border border-zinc-300 overflow-hidden flex flex-col card-glow  transition" style="transition-delay:80ms">
-      <div class="h-40 bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500 p-5 flex flex-col justify-between relative overflow-hidden border-t-4 border-t-amber-500">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        <span class="relative inline-flex w-fit px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-white text-[11px] font-bold border border-white/20">6 Months • B.E. Final Year</span>
-        <h3 class="relative text-white font-display font-bold text-[15px] leading-tight">Novel Ensembled Approach to Genomic Data</h3>
-      </div>
-      <div class="p-6 flex-1 flex flex-col">
-        <p class="text-[12px] font-bold tracking-wide text-amber-600 uppercase">Early Diabetes Prediction</p>
-        <p class="mt-2 text-[13.5px] leading-6 text-zinc-600">Ensemble ML on genomic data — boosting diagnostic accuracy for healthcare.</p>
-        <div class="mt-4 flex flex-wrap gap-1.5">
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">Ensemble</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">Python</span>
-        </div>
-        <a href="https://github.com/RutujC-137/Novel-Ensembled-Approach-to-Genomic-Data-B.E-Project-" target="_blank" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-amber-600 transition">View repository <i data-lucide="external-link" class="w-4 h-4"></i></a>
-      </div>
-    </article>
-
-    <article class="reveal group deck-card cursor-grab active:cursor-grabbing absolute inset-0 bg-white rounded-[24px] border border-zinc-300 overflow-hidden flex flex-col card-glow" style="transition-delay:160ms">
-      <div class="h-40 bg-gradient-to-br from-rose-600 via-orange-500 to-yellow-400 p-5 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        <span class="relative inline-flex w-fit px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-white text-[11px] font-bold border border-white/20">4 Months • Deep Learning</span>
-        <h3 class="relative text-white font-display font-bold text-[16px] leading-tight">Facial Recognition — CNN</h3>
-      </div>
-      <div class="p-6 flex-1 flex flex-col">
-        <p class="text-[12px] font-bold tracking-wide text-orange-600 uppercase">Emotion Detection • PyTorch</p>
-        <p class="mt-2 text-[13.5px] leading-6 text-zinc-600">Custom CNN on CK+48. Grayscale, one-hot, 10-epoch training.</p>
-        <div class="mt-4 flex flex-wrap gap-1.5">
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">PyTorch</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">CNN</span>
-          <span class="px-2 py-1 rounded-full bg-zinc-50 border border-zinc-300 text-zinc-700 text-[11px]">CK+48</span>
-        </div>
-        <a href="https://github.com/RutujC-137/Facial-Recognition" target="_blank" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-orange-600 transition">View repository <i data-lucide="external-link" class="w-4 h-4"></i></a>
-      </div>
-    </article>
-    </div>
-    <div class="flex justify-center items-center gap-3 mt-6">
-      <button id="prevBtnMobile" class="lg:hidden w-9 h-9 rounded-full bg-white border border-zinc-300 grid place-items-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-      <div id="carouselDots" class="flex gap-1.5"></div>
-      <button id="nextBtnMobile" class="lg:hidden w-9 h-9 rounded-full bg-zinc-900 text-white grid place-items-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+<section id="projects">
+  <div class="wide">
+    <h2 style="text-shadow:0 2px 20px #000">Projects</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/RutujC-137/Lung_Cancer_Prediction"><span class="meta">Featured, 1 month</span><h3>Lung Cancer Prediction</h3><p>Spark pipeline, MySQL and ML classifiers, with live Streamlit and Tableau dashboards.</p><div class="tags"><span>PySpark</span><span>XGBoost</span><span>Streamlit</span></div><span class="go">View repository</span></a>
+      <a class="card" href="https://github.com/RutujC-137/AI_Trip_Planner"><span class="meta">Agentic AI, 2 months</span><h3>AI Trip Planner</h3><p>A ReAct agent that calls weather, place search, expense and currency tools to build a full trip plan.</p><div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Groq</span></div><span class="go">View repository</span></a>
+      <a class="card" href="https://github.com/RutujC-137/terracast-ai-bot"><span class="meta">3D, interactive</span><h3>WeatherSphere AI</h3><p>An interactive 3D Earth globe with live weather, an AI assistant and real-time ISS tracking.</p><div class="tags"><span>Three.js</span><span>TypeScript</span><span>Ollama</span></div><span class="go">View repository</span></a>
+      <a class="card" href="https://github.com/RutujC-137/Novel-Ensembled-Approach-to-Genomic-Data-B.E-Project-"><span class="meta">B.E. final year, 6 months</span><h3>Early Diabetes Prediction</h3><p>Ensemble machine learning on genomic data to improve diagnostic accuracy.</p><div class="tags"><span>Ensemble ML</span><span>Python</span></div><span class="go">View repository</span></a>
+      <a class="card" href="https://github.com/RutujC-137/Facial-Recognition"><span class="meta">Deep learning, 4 months</span><h3>Facial Emotion Recognition</h3><p>A custom CNN trained on the CK+48 dataset: grayscale images, one-hot labels, 10 epochs.</p><div class="tags"><span>PyTorch</span><span>CNN</span><span>CK+48</span></div><span class="go">View repository</span></a>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="skills" class="max-w-[1180px] mx-auto px-6 lg:px-8 py-10">
-  <p class="reveal text-[11px] font-bold tracking-[0.16em] text-accent uppercase">Technical Skills</p>
-  <h2 class="reveal text-[22px] font-display font-bold tracking-tight text-white">A full-stack data toolkit.</h2>
-  <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="reveal bg-white rounded-2xl border border-zinc-300 p-5 card-glow">
-      <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 grid place-items-center"><i data-lucide="cloud" class="w-5 h-5 text-orange-600"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-zinc-900">Cloud DevOps</h3>
-      <p class="mt-2 text-xs leading-5 text-zinc-600">AWS EC2, Elastic Beanstalk, SNS, CodePipeline, CodeBuild, S3, IAM, Auto Scaling, CI/CD, Nginx, PM2, Git, GitHub, Linux</p>
-    </div>
-    <div class="reveal bg-zinc-900/50 backdrop-blur rounded-2xl border border-white/20 p-5 card-glow" style="transition-delay:60ms">
-      <div class="w-10 h-10 rounded-xl bg-[#D97757]/15 border border-brand-500/20 grid place-items-center"><i data-lucide="code-2" class="w-5 h-5 text-brand-400"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-white">Languages</h3>
-      <p class="mt-2 text-xs leading-5 text-white/50">Python, R, Java (OOP), SQL, JavaScript, HTML/CSS</p>
-    </div>
-    <div class="reveal bg-white rounded-2xl border border-zinc-300 p-5 card-glow" style="transition-delay:120ms">
-      <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 grid place-items-center"><i data-lucide="database" class="w-5 h-5 text-emerald-600"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-zinc-900">Data ML</h3>
-      <p class="mt-2 text-xs leading-5 text-zinc-600">Pandas, NumPy, Scikit-learn, XGBoost, SVM, Logistic Regression, PySpark, Apache Spark</p>
-    </div>
-    <div class="reveal bg-zinc-900/50 backdrop-blur rounded-2xl border border-white/20 p-5 card-glow" style="transition-delay:180ms">
-      <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/20 grid place-items-center"><i data-lucide="brain" class="w-5 h-5 text-pink-400"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-white">Deep Learning</h3>
-      <p class="mt-2 text-xs leading-5 text-white/50">PyTorch, CNN, Emotion Recognition</p>
-    </div>
-    <div class="reveal bg-zinc-900/50 backdrop-blur rounded-2xl border border-white/20 p-5 card-glow">
-      <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/20 grid place-items-center"><i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-400"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-white">Visualization</h3>
-      <p class="mt-2 text-xs leading-5 text-white/50">Tableau, Power BI, Streamlit, Matplotlib, Seaborn</p>
-    </div>
-    <div class="reveal bg-white rounded-2xl border border-zinc-300 p-5 card-glow" style="transition-delay:60ms">
-      <div class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 grid place-items-center"><i data-lucide="server" class="w-5 h-5 text-violet-600"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-zinc-900">Databases</h3>
-      <p class="mt-2 text-xs leading-5 text-zinc-600">MySQL, MongoDB</p>
-    </div>
-    <div class="reveal bg-zinc-900/50 backdrop-blur rounded-2xl border border-white/20 p-5 card-glow" style="transition-delay:120ms">
-      <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/20 grid place-items-center"><i data-lucide="layers" class="w-5 h-5 text-red-400"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-white">Web Frameworks</h3>
-      <p class="mt-2 text-xs leading-5 text-white/50">React.js, Next.js</p>
-    </div>
-    <div class="reveal bg-white rounded-2xl border border-zinc-300 p-5 card-glow" style="transition-delay:180ms">
-      <div class="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-300 grid place-items-center"><i data-lucide="wrench" class="w-5 h-5 text-zinc-700"></i></div>
-      <h3 class="mt-3 font-bold text-sm text-zinc-900">Tools</h3>
-      <p class="mt-2 text-xs leading-5 text-zinc-600">Git, GitHub, Linux, Kaggle, Jupyter</p>
+<section id="skills">
+  <div class="wide">
+    <h2 style="text-shadow:0 2px 20px #000">Skills</h2>
+    <div class="sk">
+      <div><h3>Cloud DevOps</h3><p>AWS EC2, Elastic Beanstalk, SNS, CodePipeline, CodeBuild, S3, IAM, Auto Scaling, CI/CD, Nginx, PM2, Linux</p></div>
+      <div><h3>Languages</h3><p>Python, R, Java, SQL, JavaScript, HTML/CSS</p></div>
+      <div><h3>Data and ML</h3><p>Pandas, NumPy, Scikit-learn, XGBoost, SVM, Logistic Regression, PySpark</p></div>
+      <div><h3>Deep learning</h3><p>PyTorch, CNN, emotion recognition</p></div>
+      <div><h3>Visualization</h3><p>Tableau, Power BI, Streamlit, Matplotlib, Seaborn</p></div>
+      <div><h3>Databases and web</h3><p>MySQL, MongoDB, React.js, Next.js, Git, GitHub, Jupyter, Kaggle</p></div>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section id="education" class="max-w-[1180px] mx-auto px-6 lg:px-8 py-10">
-  <p class="reveal text-[11px] font-bold tracking-[0.16em] text-accent uppercase">Education</p>
-  <h2 class="reveal text-[22px] font-display font-bold tracking-tight text-white">Learning, formalized.</h2>
-  <!-- CIRCULAR NODE SPINE - Alternating as per diagram: NODE 1 left, NODE 2 right, etc. -->
-  <div class="mt-8 relative">
-    <!-- central circular spine -->
-    <div class="hidden lg:block absolute left-1/2 top-2 bottom-2 w-px bg-zinc-200 -translate-x-1/2"></div>
-    <div class="lg:hidden absolute left-[15px] top-2 bottom-2 w-px bg-zinc-200"></div>
-
-    <div class="space-y-8">
-      <!-- NODE 1: 2018 - X LEFT -->
-      <div class="reveal relative grid grid-cols-1 lg:grid-cols-[1fr_56px_1fr] items-center gap-4">
-        <div class="order-2 lg:order-1 bg-white rounded-2xl border border-zinc-300 p-5 flex gap-4 items-start card lg:text-right">
-          <div class="flex-1 lg:text-right">
-            <h3 class="font-bold text-[15px] text-zinc-900">Class X — Alphonsa High School</h3>
-            <p class="text-xs text-zinc-500 mt-1">Maharashtra State Board • General</p>
-            <span class="inline-block mt-2 px-2.5 py-1 rounded-full bg-zinc-900 text-white text-[11px] font-bold">2018 • 81.4%</span>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-zinc-900 text-white grid place-items-center font-bold text-xs shrink-0">X</div>
-        </div>
-        <div class="hidden lg:flex justify-center order-1 lg:order-2 relative">
-          <div class="w-9 h-9 rounded-full bg-zinc-900 border-4 border-white shadow ring-1 ring-zinc-200 grid place-items-center text-white z-10"><i data-lucide="pencil" class="w-4 h-4"></i></div>
-          <div class="hidden lg:block absolute top-1/2 right-1/2 mr-[18px] w-[26px] h-px bg-zinc-300"></div>
-        </div>
-        <div class="lg:hidden absolute left-[9px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-zinc-900 border-2 border-white shadow z-10"></div>
-        <div class="lg:hidden absolute left-[21px] top-1/2 -translate-y-1/2 w-[18px] h-px bg-zinc-300"></div>
-        <div class="hidden lg:block order-3"></div>
-      </div>
-
-      <!-- NODE 2: 2020 - XII RIGHT -->
-      <div class="reveal relative grid grid-cols-1 lg:grid-cols-[1fr_56px_1fr] items-center gap-4" style="transition-delay:80ms">
-        <div class="hidden lg:block order-1"></div>
-        <div class="hidden lg:flex justify-center order-2 relative">
-          <div class="w-9 h-9 rounded-full bg-zinc-700 border-4 border-white shadow ring-1 ring-zinc-200 grid place-items-center text-white z-10"><i data-lucide="microscope" class="w-4 h-4"></i></div>
-          <div class="hidden lg:block absolute top-1/2 left-1/2 ml-[18px] w-[26px] h-px bg-zinc-300"></div>
-        </div>
-        <div class="lg:hidden absolute left-[9px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-zinc-700 border-2 border-white shadow z-10"></div>
-        <div class="lg:hidden absolute left-[21px] top-1/2 -translate-y-1/2 w-[18px] h-px bg-zinc-300"></div>
-        <div class="order-2 lg:order-3 bg-white rounded-2xl border border-zinc-300 p-5 flex gap-4 items-start card">
-          <div class="w-10 h-10 rounded-xl bg-white border border-zinc-300 text-zinc-900 grid place-items-center font-bold text-xs shrink-0">XII</div>
-          <div class="flex-1">
-            <h3 class="font-bold text-[15px] text-zinc-900">Class XII — Modern College</h3>
-            <p class="text-xs text-zinc-500 mt-1">Arts, Science & Commerce • Maharashtra • Science</p>
-            <span class="inline-block mt-2 px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700 text-[11px] font-bold">2020 • 65.23%</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- NODE 3: 2024 - B.E. LEFT -->
-      <div class="reveal relative grid grid-cols-1 lg:grid-cols-[1fr_56px_1fr] items-center gap-4" style="transition-delay:160ms">
-        <div class="order-2 lg:order-1 bg-white rounded-2xl border border-zinc-300 p-5 flex gap-4 items-start card lg:text-right">
-          <div class="flex-1 lg:text-right lg:translate-x-2">
-            <h3 class="font-bold text-[15px] text-zinc-900">B.E. Computer Engineering — MES College (SPPU)</h3>
-            <p class="text-xs text-zinc-500 mt-1">Savitribai Phule Pune University</p>
-            <span class="inline-block mt-2 px-2.5 py-1 rounded-full bg-zinc-900 text-white text-[11px] font-bold">2024 • 70.3% — First Division</span>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-zinc-800 text-white grid place-items-center font-bold text-xs shrink-0 hidden lg:flex">B.E.</div>
-        </div>
-        <div class="hidden lg:flex justify-center order-1 lg:order-2 relative">
-          <div class="w-9 h-9 rounded-full bg-zinc-500 border-4 border-white shadow ring-1 ring-zinc-200 grid place-items-center text-white z-10"><i data-lucide="monitor" class="w-4 h-4"></i></div>
-          <div class="hidden lg:block absolute top-1/2 right-1/2 mr-[18px] w-[26px] h-px bg-zinc-300"></div>
-        </div>
-        <div class="lg:hidden absolute left-[9px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-zinc-500 border-2 border-white shadow z-10"></div>
-        <div class="lg:hidden absolute left-[21px] top-1/2 -translate-y-1/2 w-[18px] h-px bg-zinc-300"></div>
-        <div class="hidden lg:block order-3"></div>
-      </div>
-
-      <!-- NODE 4: 2025 - PG-DBDA RIGHT (highlight) -->
-      <div class="reveal relative grid grid-cols-1 lg:grid-cols-[1fr_56px_1fr] items-center gap-4" style="transition-delay:240ms">
-        <div class="hidden lg:block order-1"></div>
-        <div class="hidden lg:flex justify-center order-2 relative">
-          <div class="w-9 h-9 rounded-full bg-emerald-500 border-4 border-white shadow ring-1 ring-zinc-200 grid place-items-center text-white z-10"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></div>
-          <div class="hidden lg:block absolute top-1/2 left-1/2 ml-[18px] w-[26px] h-px bg-zinc-300"></div>
-        </div>
-        <div class="lg:hidden absolute left-[9px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white shadow z-10"></div>
-        <div class="lg:hidden absolute left-[21px] top-1/2 -translate-y-1/2 w-[18px] h-px bg-zinc-300"></div>
-        <div class="order-2 lg:order-3 bg-zinc-900 rounded-2xl border border-zinc-700 p-5 flex gap-4 items-start text-white">
-          <div class="w-10 h-10 rounded-xl bg-white text-zinc-900 grid place-items-center font-bold text-xs shrink-0">P.G.</div>
-          <div class="flex-1">
-            <h3 class="font-bold text-[15px]">PG-DBDA — C-DAC ACTS, Pune</h3>
-            <p class="text-xs text-white/60 mt-1">Post Graduate Diploma in Big Data Analytics • Big Data Analytics</p>
-            <span class="inline-block mt-2 px-2.5 py-1 rounded-full bg-white text-zinc-900 text-[11px] font-bold">Feb 2025 – Aug 2025 • 198/320</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- bottom circular node -->
-    <div class="hidden lg:flex justify-center mt-6"><div class="w-3 h-3 rounded-full bg-zinc-200 border-2 border-white shadow"></div></div>
-  </div>
-
-  <!-- Certifications & Personal remain as plain row below -->
-  <!-- Certifications & Personal remain as plain row below (not transposed) -->
-  <div class="mt-8 grid lg:grid-cols-2 gap-6">
-    <div class="reveal bg-white rounded-2xl border border-zinc-300 p-6 card">
-      <h3 class="font-bold text-sm flex items-center gap-2 text-zinc-900"><i data-lucide="award" class="w-4 h-4"></i> Certifications Achievements</h3>
-      <ul class="mt-4 space-y-3 text-sm leading-5 text-zinc-700">
-        <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-zinc-900 shrink-0"></span><span><b>Kaggle</b> — Intro to Machine Learning (Certified)</span></li>
-        <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-zinc-900 shrink-0"></span><span><b>1st Place</b> — Integral Ad Science Codefest 2022</span></li>
-        <li class="flex gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-zinc-900 shrink-0"></span><span><b>3rd Position</b> — Robo Race (Line Following Robotics Workshop), organized by Roboclub MESCOE</span></li>
-      </ul>
-    </div>
-    <div class="reveal bg-zinc-50 rounded-2xl border border-zinc-300 p-6" style="transition-delay:80ms">
-      <h3 class="font-bold text-sm text-zinc-900">Personal</h3>
-      <div class="mt-3 space-y-2 text-xs text-zinc-600"><p><span class="font-semibold text-zinc-900">Languages:</span> Marathi, Hindi, English</p><p><span class="font-semibold text-zinc-900">Nationality:</span> Indian</p><p><span class="font-semibold text-zinc-900">Hobbies:</span> Learning, Gaming, Reading, Football</p></div>
-    </div>
+<section id="education" class="right">
+  <div class="panel">
+    <h2>Education</h2>
+    <ul class="edu">
+      <li><b>PG-DBDA, C-DAC ACTS Pune</b><span>Big Data Analytics, Feb – Aug 2025</span></li>
+      <li><b>B.E. Computer Engineering, MES College (SPPU)</b><span>2024, 70.3%, First Division</span></li>
+      <li><b>Class XII, Modern College</b><span>2020, Science</span></li>
+      <li><b>Class X, Alphonsa High School</b><span>2018, 81.4%</span></li>
+    </ul>
+    <p><b style="color:var(--ink)">Achievements:</b> Kaggle Intro to Machine Learning certificate. 1st place, Integral Ad Science Codefest 2022. 3rd place, Robo Race (Roboclub MESCOE).</p>
   </div>
 </section>
 
-<!-- CONTACT -->
-<footer id="contact" class="mt-2">
-  <div class="max-w-[1180px] mx-auto px-6 lg:px-8 pb-10">
-    <div class="reveal relative bg-gradient-to-br from-zinc-900 via-zinc-900 to-black rounded-[28px] p-7 lg:p-10 overflow-hidden border border-white/20">
-      <div class="absolute -top-24 -right-24 w-80 h-80 bg-[#D97757]/15 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-violet-500/10 rounded-full blur-3xl"></div>
-      <div class="relative grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center">
-        <div>
-          <h2 class="text-[28px] lg:text-[34px] font-display font-bold tracking-tight leading-tight text-white">Let's build something<br><span class="text-gradient">data-driven.</span></h2>
-          <p class="mt-3 text-[14px] leading-6 text-white/50 max-w-[480px]">Open to Data Analyst, Cloud DevOps, ML Engineer roles. Have a dataset, pipeline, or model to ship? Let's talk.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href="mailto:rutuj.gangawane@example.com" class="px-6 py-3 rounded-full bg-white text-black font-bold text-sm inline-flex items-center gap-2 hover:bg-zinc-100 transition"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email me</a>
-            <a href="https://linkedin.com/in/rutuj-gangawane" target="_blank" class="px-6 py-3 rounded-full bg-white text-black font-bold text-sm inline-flex items-center gap-2 hover:bg-zinc-100 transition"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
-            <a href="https://github.com/RutujC-137" target="_blank" class="px-6 py-3 rounded-full bg-white text-black font-bold text-sm inline-flex items-center gap-2 hover:bg-zinc-100 transition"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-.83-3.5.08-.83.4-3.5-.83-3.5-.83 0-3.5.4-4 .4-.3-.6-1.2-1-2.5-1s-2.2.4-2.5 1c-.6 0-1.2.4-1.2 1s-.4 2.67.83 3.5c-.56 1.02-.84 2.25-.83 3.5 0 3.5 3 5.5 6 5.5-.62.5-1 1.35-1 2.5v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 text-zinc-800">
-          <h3 class="font-bold text-sm text-zinc-900">Quick contact</h3>
-          <form id="contactForm" action="https://formsubmit.co/rutuj.02gangawane@gmail.com" method="POST">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_subject" value="New Portfolio Contact — rutujc-137.github.io">
-            <input type="hidden" name="_next" value="https://rutujc-137.github.io/Portfolio-website/#contact">
-            <input type="text" name="name" placeholder="Your name" class="mt-4 w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-sm outline-none focus:border-zinc-900 focus:bg-white transition" required>
-            <input type="email" name="email" placeholder="Your email" class="mt-3 w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-sm outline-none focus:border-zinc-900 focus:bg-white transition" required>
-            <textarea name="message" placeholder="Tell me about your project..." rows="3" class="mt-3 w-full px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-sm outline-none focus:border-zinc-900 focus:bg-white transition resize-none" required></textarea>
-            <button type="submit" class="mt-3 w-full py-3 rounded-xl bg-black text-white font-bold text-sm hover:bg-zinc-800 transition flex items-center justify-center gap-2">Send message <i data-lucide="send" class="w-4 h-4"></i></button>
-          </form>
-
-        </div>
-      </div>
-      <div class="relative mt-8 pt-6 border-t border-white/25 flex flex-wrap items-center justify-between gap-4 text-xs text-white/30">
-        <span>© 2026 Rutuj Gangawane</span>
-        <span class="flex items-center gap-2">
-          <a href="https://linkedin.com/in/rutuj-gangawane" target="_blank" aria-label="LinkedIn" class="w-8 h-8 rounded-full bg-white/10 border border-white/20 grid place-items-center hover:bg-white/20 transition text-white"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
-          <a href="https://github.com/RutujC-137" target="_blank" aria-label="GitHub" class="w-8 h-8 rounded-full bg-white/10 border border-white/20 grid place-items-center hover:bg-white/20 transition text-white"><i data-lucide="github" class="w-4 h-4"></i></a>
-        </span>
-      </div>
+<section id="contact">
+  <div class="panel" style="margin:auto;text-align:center">
+    <h2>Let’s build something data-driven</h2>
+    <p>Open to Data Analyst, Cloud DevOps and ML Engineer roles. Have a dataset, pipeline or model to ship? Get in touch.</p>
+    <div class="btns" style="justify-content:center;margin-top:18px">
+      <a class="btn main" href="mailto:rutuj.gangawane@example.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/rutuj-gangawane">LinkedIn</a>
+      <a class="btn" href="https://github.com/RutujC-137">GitHub</a>
     </div>
   </div>
-</footer>
+</section>
+</main>
+<footer>© 2026 Rutuj Gangawane</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-lucide.createIcons();
-const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
-btn?.addEventListener('click',()=>menu.classList.toggle('hidden'));
-document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>menu.classList.add('hidden')));
-const nav=document.getElementById('navbar');
-window.addEventListener('scroll',()=>{ if(window.scrollY>10) nav.classList.add('bg-black/70'); else nav.classList.remove('bg-black/70'); });
-const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('in')})},{threshold:0.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-// theme toggle
-const htmlEl=document.documentElement;
-const tBtn=document.getElementById('themeToggle'), tBtnM=document.getElementById('themeToggleMobile');
-function applyTheme(t){
-  if(t==='light'){ htmlEl.classList.add('light'); } else { htmlEl.classList.remove('light'); }
-  document.querySelectorAll('.sun-icon, .sun-m').forEach(el=> el.classList.toggle('hidden', t==='light'));
-  document.querySelectorAll('.moon-icon, .moon-m').forEach(el=> el.classList.toggle('hidden', t!=='light'));
-  lucide.createIcons();
-}
-const savedTheme=localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-applyTheme(savedTheme);
-function toggleTheme(){ const isLight=htmlEl.classList.contains('light'); const next=isLight?'dark':'light'; applyTheme(next); localStorage.setItem('theme', next); }
-tBtn?.addEventListener('click', toggleTheme);
-tBtnM?.addEventListener('click', toggleTheme);
-// letter stagger animation for Rutuj Gangawane
-function splitLetters(id, delayStep=70, baseDelay=300){
-  const el=document.getElementById(id);
-  if(!el) return;
-  const text=el.textContent;
-  el.textContent='';
-  [...text].forEach((ch,i)=>{
-    const span=document.createElement('span');
-    span.textContent= ch===' ' ? '\u00A0' : ch;
-    span.className='letter';
-    span.style.animationDelay=(baseDelay + i*delayStep)+'ms';
-    // keep gradient for gangawane - inherit via parent animated-gradient
-    el.appendChild(span);
-  });
-}
-splitLetters('anim-rutuj', 80, 200);
-  // ChatGPT-like typing for hero subtitle
-  (function(){
-    const fullText = "Hello there! PG-DBDA C-DAC ACTS + B.E. Computer Engineering. I ship CI/CD on AWS, turn raw data into dashboards, and deploy ML to production.";
-    const el = document.getElementById('typedText');
-    const cursor = document.getElementById('typedCursor');
-    if(!el) return;
-    let i=0;
-    function type(){
-      if(i < fullText.length){
-        // handle bold parts: wrap PG-DBDA C-DAC ACTS and CI/CD on AWS in spans for emphasis after typing?
-        // For typing effect, just append char
-        el.textContent += fullText.charAt(i);
-        i++;
-        setTimeout(type, 18 + Math.random()*22);
-      } else {
-        // done - add bold styling to key phrases
-        const html = el.textContent
-          .replace('PG-DBDA C-DAC ACTS', '<span class="text-white font-semibold">PG-DBDA C-DAC ACTS</span>')
-          .replace('CI/CD on AWS', '<span class="text-white">CI/CD on AWS</span>');
-        el.innerHTML = html;
-        if(cursor) cursor.style.display='none';
-      }
-    }
-    // start after name animation
-    setTimeout(type, 900);
-  })();
-splitLetters('anim-gangawane', 70, 500);
-// Tinder deck - stacked, loop, swipe right=next, left=prev (mouse + thumb)
 (function(){
-  const deck = document.getElementById('projectDeck');
-  if(!deck) return;
-  const cards = Array.from(deck.querySelectorAll('.deck-card'));
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const prevM = document.getElementById('prevBtnMobile');
-  const nextM = document.getElementById('nextBtnMobile');
-  const dotsContainer = document.getElementById('carouselDots');
-  let current = 0;
-  const total = cards.length;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // create dots
-  dotsContainer.innerHTML='';
-  cards.forEach((_,i)=>{
-    const dot=document.createElement('button');
-    dot.className='w-2 h-2 rounded-full transition ' + (i===0?'bg-zinc-900 w-6':'bg-zinc-300');
-    dot.setAttribute('aria-label','Go to '+ (i+1));
-    dot.addEventListener('click', ()=> goTo(i));
-    dotsContainer.appendChild(dot);
-  });
-  const dots = dotsContainer.querySelectorAll('button');
-
-  function layout(){
-    cards.forEach((card,i)=>{
-      const offset = (i - current + total) % total;
-      // stack: current on top, next ones slightly scaled and offset
-      if(offset===0){
-        card.style.transform='translate(0,0) scale(1) rotate(0deg)';
-        card.style.zIndex=10;
-        card.style.opacity='1';
-        card.style.pointerEvents='auto';
-      } else if(offset===1){
-        card.style.transform='translate(0,8px) scale(0.97) rotate(0deg)';
-        card.style.zIndex=9;
-        card.style.opacity='0.9';
-        card.style.pointerEvents='none';
-      } else if(offset===2){
-        card.style.transform='translate(0,16px) scale(0.94) rotate(0deg)';
-        card.style.zIndex=8;
-        card.style.opacity='0.7';
-        card.style.pointerEvents='none';
-      } else {
-        card.style.transform='translate(0,24px) scale(0.91) rotate(0deg)';
-        card.style.zIndex=7 - offset;
-        card.style.opacity='0';
-        card.style.pointerEvents='none';
-      }
-      card.style.transition='transform 0.45s cubic-bezier(.16,1,.3,1), opacity 0.35s';
+  // Tilt effect on project cards
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("mousemove",function(e){
+      if(reduce) return;
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg) translateZ(10px)";
     });
-    dots.forEach((d,i)=>{ d.className = i===current ? 'w-6 h-2 rounded-full bg-zinc-900 transition' : 'w-2 h-2 rounded-full bg-zinc-300 transition'; });
-  }
-
-  function goTo(idx){
-    current = (idx + total) % total;
-    layout();
-  }
-  function next(){ goTo(current+1); }
-  function prev(){ goTo(current-1); }
-
-  prevBtn?.addEventListener('click', prev);
-  nextBtn?.addEventListener('click', next);
-  prevM?.addEventListener('click', prev);
-  nextM?.addEventListener('click', next);
-
-  // swipe on top card
-  let startX=0, startY=0, isDragging=false, startTime=0;
-  let currentCard = null;
-
-  function getTopCard(){ return cards[current]; }
-
-  function onStart(x,y){
-    isDragging=true;
-    startX=x; startY=y; startTime=Date.now();
-    currentCard=getTopCard();
-    if(currentCard) currentCard.style.transition='none';
-  }
-  function onMove(x,y){
-    if(!isDragging || !currentCard) return;
-    const dx=x - startX;
-    const dy=y - startY;
-    if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-    const rotate = dx * 0.08;
-    currentCard.style.transform=`translate(${dx}px, ${dy*0.15}px) rotate(${rotate}deg)`;
-    currentCard.style.opacity= String(1 - Math.min(Math.abs(dx)/400, 0.3));
-  }
-  function onEnd(x,y){
-    if(!isDragging || !currentCard) return;
-    isDragging=false;
-    const dx=x - startX;
-    const elapsed=Date.now()-startTime;
-    const threshold = 90;
-    const velocity = Math.abs(dx)/Math.max(elapsed,1);
-    currentCard.style.transition='transform 0.45s cubic-bezier(.16,1,.3,1), opacity 0.35s';
-    if(Math.abs(dx) > threshold || (Math.abs(dx) > 50 && velocity > 0.4)){
-      // right swipe = next, left swipe = prev (as requested)
-      if(dx > 0){
-        // right swipe -> next
-        currentCard.style.transform=`translate(420px, 0) rotate(18deg)`;
-        currentCard.style.opacity='0';
-        setTimeout(()=>{ next(); }, 220);
-      } else {
-        // left swipe -> prev
-        currentCard.style.transform=`translate(-420px, 0) rotate(-18deg)`;
-        currentCard.style.opacity='0';
-        setTimeout(()=>{ prev(); }, 220);
-      }
-    } else {
-      // snap back
-      layout();
-    }
-    currentCard=null;
-  }
-
-  // mouse
-  deck.addEventListener('mousedown', e=>{ onStart(e.clientX, e.clientY); });
-  window.addEventListener('mousemove', e=>{ if(isDragging) onMove(e.clientX, e.clientY); });
-  window.addEventListener('mouseup', e=>{ if(isDragging) onEnd(e.clientX, e.clientY); });
-  // touch
-  deck.addEventListener('touchstart', e=>{ onStart(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
-  deck.addEventListener('touchmove', e=>{ if(isDragging) onMove(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
-  deck.addEventListener('touchend', e=>{ const t=e.changedTouches[0]; if(t) onEnd(t.clientX, t.clientY); });
-
-  // keyboard
-  window.addEventListener('keydown', e=>{
-    if(e.key==='ArrowRight') next();
-    if(e.key==='ArrowLeft') prev();
+    c.addEventListener("mouseleave",function(){c.style.transform="";});
   });
 
-  layout();
-  lucide.createIcons();
-})();
-// fix FormSubmit file:// issue - use mailto when opened as local file
-document.getElementById('contactForm')?.addEventListener('submit', function(e){
-  if(location.protocol === 'file:'){
-    e.preventDefault();
-    const fd=new FormData(this);
-    const subject=encodeURIComponent(fd.get('_subject')||'Portfolio Contact');
-    const body=encodeURIComponent('Name: '+(fd.get('name')||'')+'\nEmail: '+(fd.get('email')||'')+'\n\n'+(fd.get('message')||''));
-    window.location.href='mailto:rutuj.02gangawane@gmail.com?subject='+subject+'&body='+body;
-    // also show hint
-    // no alert - just open mailto silently
+
+  // ---- Text animations ----
+  // 1) Hero name: letters rise in one by one
+  var h1=document.querySelector("#hero h1");
+  if(!reduce){
+    var idx=0;
+    h1.setAttribute("aria-label","Rutuj Gangawane");
+    h1.innerHTML=["Rutuj","Gangawane"].map(function(w){
+      return w.split("").map(function(c){return '<span class="ch" aria-hidden="true" style="--i:'+(idx++)+'">'+c+'</span>';}).join("");
+    }).join("<br>");
+
+    // 2) Typing line that cycles through roles
+    var el=document.getElementById("type"),words=["Data Analyst","Cloud DevOps Engineer","Machine Learning Engineer"],w=0,n=0,del=false;
+    el.textContent="";
+    (function tick(){
+      var word=words[w];
+      n+=del?-1:1;el.textContent=word.slice(0,n);
+      var d=del?35:75;
+      if(!del&&n===word.length){del=true;d=1600;}
+      else if(del&&n===0){del=false;w=(w+1)%words.length;d=350;}
+      setTimeout(tick,d);
+    })();
+
+    // 3) Section headings "decode" into place when scrolled into view
+    var chars="01<>/{}#%&";
+    function decode(node){
+      var final=node.textContent,start=performance.now(),dur=750;
+      (function step(now){
+        var k=Math.min((now-start)/dur,1),out="";
+        for(var i=0;i<final.length;i++){
+          var c=final[i];
+          out+=(c===" "||i<final.length*k)?c:chars[Math.floor(Math.random()*chars.length)];
+        }
+        node.textContent=out;
+        if(k<1)requestAnimationFrame(step);else node.textContent=final;
+      })(start);
+    }
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){decode(e.target);io.unobserve(e.target);}});
+      },{threshold:.8});
+      document.querySelectorAll("h2").forEach(function(h){io.observe(h);});
+    }
   }
-});
+
+  if(typeof THREE==="undefined") return;
+  var canvas=document.getElementById("scene"),renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(e){return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  var scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x000000,.022);
+  var camera=new THREE.PerspectiveCamera(60,1,.1,200);
+  camera.position.z=12;
+
+  // Round glowing dot texture
+  var cv=document.createElement("canvas");cv.width=cv.height=64;
+  var cx=cv.getContext("2d"),g=cx.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,"#fff");g.addColorStop(.35,"rgba(255,255,255,.6)");g.addColorStop(1,"rgba(255,255,255,0)");
+  cx.fillStyle=g;cx.fillRect(0,0,64,64);
+  var dot=new THREE.CanvasTexture(cv);
+
+  // The "neural network": layers of nodes, spaced along the z axis
+  var LAYERS=7,PER=34,GAP=11,layers=[],pos=[],col=[];
+  var cA=new THREE.Color(0xf0f0f0),cB=new THREE.Color(0x8a8a8a),cC=new THREE.Color(0xffc86b);
+  for(var i=0;i<LAYERS;i++){
+    var arr=[],t=i/(LAYERS-1),c=t<.5?cA.clone().lerp(cB,t*2):cB.clone().lerp(cC,(t-.5)*2);
+    for(var j=0;j<PER;j++){
+      var a=Math.random()*6.283,r=3.5+Math.random()*9;
+      var v=new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*.7,-i*GAP+(Math.random()-.5)*3);
+      arr.push(v);pos.push(v.x,v.y,v.z);col.push(c.r,c.g,c.b);
+    }
+    layers.push(arr);
+  }
+  var pg=new THREE.BufferGeometry();
+  pg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  pg.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+  scene.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.55,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+
+  // Connections between neighbouring layers
+  var edges=[],lp=[];
+  for(var i=0;i<LAYERS-1;i++){
+    layers[i].forEach(function(p){
+      for(var k=0;k<2;k++){
+        var q=layers[i+1][Math.floor(Math.random()*PER)];
+        edges.push([p,q]);lp.push(p.x,p.y,p.z,q.x,q.y,q.z);
+      }
+    });
+  }
+  var lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lp,3));
+  scene.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false})));
+
+  // Data packets travelling along connections
+  var N=90,pk=[],pkPos=new Float32Array(N*3);
+  for(var i=0;i<N;i++) pk.push({e:Math.floor(Math.random()*edges.length),t:Math.random(),s:.004+Math.random()*.008});
+  var kg=new THREE.BufferGeometry();kg.setAttribute("position",new THREE.BufferAttribute(pkPos,3));
+  scene.add(new THREE.Points(kg,new THREE.PointsMaterial({size:.8,map:dot,color:0xffc86b,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+
+  // Hero object: a wireframe globe with a glowing core
+  var hero=new THREE.Group();
+  hero.add(new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,2),new THREE.MeshBasicMaterial({color:0xcccccc,wireframe:true,transparent:true,opacity:.45})));
+  hero.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,1),new THREE.MeshBasicMaterial({color:0xffc86b,wireframe:true,transparent:true,opacity:.8})));
+  scene.add(hero);
+
+  // Background stars
+  var sp=[];for(var i=0;i<700;i++)sp.push((Math.random()-.5)*120,(Math.random()-.5)*80,-Math.random()*90+15);
+  var sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.25,map:dot,color:0xffffff,transparent:true,opacity:.6,depthWrite:false})));
+
+  function resize(){
+    var w=innerWidth,h=innerHeight;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    hero.position.set(w>760?4.2:0,w>760?0:3.2,0);
+  }
+  addEventListener("resize",resize);resize();
+
+  var mx=0,my=0,prog=0,camZ=12;
+  addEventListener("mousemove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+
+  function frame(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    prog=max>0?scrollY/max:0;
+    var target=12-prog*(LAYERS-1)*GAP-2;
+    camZ+=(target-camZ)*.06;
+    camera.position.z=camZ;
+    camera.position.x+=((Math.sin(prog*7)*2.5+mx*3)-camera.position.x)*.05;
+    camera.position.y+=((Math.cos(prog*5)*1.2-my*2)-camera.position.y)*.05;
+    camera.lookAt(camera.position.x*.3,camera.position.y*.3,camZ-20);
+    if(!reduce){
+      hero.rotation.y+=.003;hero.rotation.x+=.0015;
+      for(var i=0;i<N;i++){
+        var p=pk[i];p.t+=p.s;
+        if(p.t>1){p.t=0;p.e=Math.floor(Math.random()*edges.length);}
+        var a=edges[p.e][0],b=edges[p.e][1];
+        pkPos[i*3]=a.x+(b.x-a.x)*p.t;pkPos[i*3+1]=a.y+(b.y-a.y)*p.t;pkPos[i*3+2]=a.z+(b.z-a.z)*p.t;
+      }
+      kg.attributes.position.needsUpdate=true;
+    }
+    renderer.render(scene,camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
 </script>
 </body>
 </html>
