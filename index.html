@@ -48,6 +48,11 @@ p{color:var(--mute);margin-bottom:12px}
 .card h3{transform:translateZ(30px);margin:6px 0}
 .card p{flex:1}
 .card .go{margin-top:12px;font-weight:700;color:var(--cyan)}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px}
+.feature video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#17101f}
+.feature .meta{font-size:13px;color:var(--sun);font-weight:700}
+.feature h3{font-size:28px;margin:6px 0 8px}
+.feature .btns{margin-top:20px}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .sk div{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:20px}
 .sk h3{font-size:17px;color:var(--cyan);margin-bottom:8px}.sk p{margin:0;font-size:15px}
@@ -64,7 +69,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--mu
 h2{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.ch{animation:none;opacity:1;transform:none}#type::after{animation:none}}
 #nogl{display:none}
-@media(max-width:760px){nav ul{display:none}.panel{padding:24px}section.right{justify-content:flex-start}}
+@media(max-width:760px){.feature{grid-template-columns:1fr;gap:18px}nav ul{display:none}.panel{padding:24px}section.right{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 </style>
 </head>
@@ -129,6 +134,16 @@ h2{font-variant-numeric:tabular-nums}
       <a class="card" href="https://github.com/RutujC-137/terracast-ai-bot"><span class="meta">3D, interactive</span><h3>WeatherSphere AI</h3><p>An interactive 3D Earth globe with live weather, an AI assistant and real-time ISS tracking.</p><div class="tags"><span>Three.js</span><span>TypeScript</span><span>Ollama</span></div><span class="go">View repository</span></a>
       <a class="card" href="https://github.com/RutujC-137/Novel-Ensembled-Approach-to-Genomic-Data-B.E-Project-"><span class="meta">B.E. final year, 6 months</span><h3>Early Diabetes Prediction</h3><p>Ensemble machine learning on genomic data to improve diagnostic accuracy.</p><div class="tags"><span>Ensemble ML</span><span>Python</span></div><span class="go">View repository</span></a>
       <a class="card" href="https://github.com/RutujC-137/Facial-Recognition"><span class="meta">Deep learning, 4 months</span><h3>Facial Emotion Recognition</h3><p>A custom CNN trained on the CK+48 dataset: grayscale images, one-hot labels, 10 epochs.</p><div class="tags"><span>PyTorch</span><span>CNN</span><span>CK+48</span></div><span class="go">View repository</span></a>
+      <article class="feature">
+        <video controls playsinline preload="none" poster="hushlight/poster.jpg" aria-label="Hushlight gameplay trailer, 58 seconds"><source src="hushlight/trailer.mp4" type="video/mp4"></video>
+        <div>
+          <span class="meta">Browser game, playable here</span>
+          <h3>Hushlight</h3>
+          <p>A slow-motion brawler. Slow time, send shots back at whoever fired them, and fight through five bosses. Play alone, or with a friend on one keyboard.</p>
+          <div class="tags"><span>JavaScript</span><span>Canvas</span><span>Web Audio</span></div>
+          <div class="btns"><a class="btn main" href="hushlight/">Play Hushlight</a><a class="btn" href="https://github.com/RutujC-137/Portfolio-website/tree/main/hushlight">View code</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
